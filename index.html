@@ -13,11 +13,31 @@ header p{margin:0;max-width:24ch}
 model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;--progress-bar-color:#2B50E8;outline-offset:-4px}
 footer{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;text-align:center;font-size:15px;font-weight:600;pointer-events:none}
 [slot=ar-button]{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--a);color:#fff;font:600 17px Urbanist,system-ui,sans-serif}
+
+#sw{position:absolute;z-index:3;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.85);padding:8px;border-radius:12px;font:600 12px Urbanist,sans-serif;color:#14213D}
+#sw button{display:flex;align-items:center;gap:8px;border:1px solid #14213D33;border-radius:8px;background:#fff;padding:4px 8px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+#sw button[aria-pressed=true]{outline:2px solid #2B50E8}
+#sw i{width:18px;height:18px;border-radius:50%;border:1px solid #14213D33;flex:none}
+body.osc{color:#fff}
 </style></head><body>
 <header><h1>Huguito</h1><p>Mosca de las flores pata de hoz, <i>Asemosyrphus mexicanus</i></p></header>
 <model-viewer id="mv" src="huguito.glb" alt="Modelo 3D de una mosca negra con alas de venas blancas, posada sobre una margarita gigante" camera-controls touch-action="pan-y" camera-orbit="-35deg 74deg auto" min-camera-orbit="auto auto 25%" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral" environment-image="neutral" interaction-prompt="none" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto">
 <button slot="ar-button">Ver a Huguito en tu casa</button>
 </model-viewer>
+<div id="sw" aria-label="Probar fondos (solo en esta versión de prueba)">
+<b>Prueba de fondo</b>
+<button data-bg="#FFFFFF">Blanco</button>
+<button data-bg="#EEF1FD">Azul muy claro</button>
+<button data-bg="#DDE3FB">Azul claro</button>
+<button data-bg="linear-gradient(#DDE3FB,#FFFFFF 75%)">Azul que se aclara</button>
+<button data-bg="#F2F0EC">Papel</button>
+<button data-bg="#E6E8EC">Gris frío</button>
+<button data-bg="#14213D" data-osc="1">Azul marino</button>
+</div>
+<script>
+document.querySelectorAll('#sw button').forEach(b=>{const i=document.createElement('i');i.style.background=b.dataset.bg;b.prepend(i);
+b.onclick=()=>{document.body.style.background=b.dataset.bg;document.body.classList.toggle('osc',!!b.dataset.osc);document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+</script>
 <footer id="est" role="status">Cargando a Huguito…</footer>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <script>
