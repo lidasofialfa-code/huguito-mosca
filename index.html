@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huguito en 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--k:#14213D;--a:#2B50E8}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--k);font:17px/1.45 Urbanist,system-ui,sans-serif;overflow:hidden}
+header{position:absolute;z-index:2;left:clamp(16px,4vw,48px);top:clamp(16px,4vh,40px);pointer-events:none}
+h1{font:800 clamp(38px,7vw,64px)/1 Urbanist,system-ui,sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:24ch}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;--progress-bar-color:#2B50E8;outline-offset:-4px}
+footer{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;text-align:center;font-size:15px;font-weight:600;pointer-events:none}
+[slot=ar-button]{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--a);color:#fff;font:600 17px Urbanist,system-ui,sans-serif}
+</style></head><body>
+<header><h1>Huguito</h1><p>Mosca de las flores pata de hoz, <i>Asemosyrphus mexicanus</i></p></header>
+<model-viewer id="mv" src="huguito.glb" alt="Modelo 3D de una mosca negra con alas de venas blancas, posada sobre una margarita gigante" camera-controls touch-action="pan-y" camera-orbit="-35deg 74deg auto" min-camera-orbit="auto auto 25%" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral" environment-image="neutral" interaction-prompt="none" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto">
+<button slot="ar-button">Ver a Huguito en tu casa</button>
+</model-viewer>
+<footer id="est" role="status">Cargando a Huguito…</footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<script>
+{const m=document.getElementById('mv'),e=document.getElementById('est');
+m.addEventListener('progress',v=>{const p=Math.round(v.detail.totalProgress*100);if(p<100)e.textContent='Cargando a Huguito… '+p+' %'});
+m.addEventListener('load',()=>{e.textContent='Gíralo con el dedo o el mouse. Acércalo para verle los ojos.'});
+m.addEventListener('error',()=>{e.textContent='No se pudo cargar el modelo. Prueba a abrir la página otra vez.'})}
+</script></body></html>
